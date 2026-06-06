@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.TaskController">
+    <top>
+        <Label text="Gestion de Liste de Tâches (To-Do List)" style="-fx-font-size: 20px; -fx-font-weight: bold;" BorderPane.alignment="CENTER">
+            <BorderPane.margin>
+                <Insets top="15" bottom="15"/>
+            </BorderPane.margin>
+        </Label>
+    </top>
+    
+    <left>
+        <VBox spacing="10" prefWidth="250">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <children>
+                <Label text="Formulaire Tâche" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+                
+                <Label text="Titre :"/>
+                <TextField fx:id="txtTitre" promptText="Entrer le titre"/>
+                
+                <Label text="Description :"/>
+                <TextArea fx:id="txtDescription" prefHeight="80" promptText="Entrer la description" wrapText="true"/>
+                
+                <Label text="Statut :"/>
+                <ComboBox fx:id="cmbStatut" prefWidth="230"/>
+                
+                <Label text="Date d'échéance :"/>
+                <DatePicker fx:id="dateEcheance" prefWidth="230"/>
+                
+                <HBox spacing="10" alignment="CENTER">
+                    <padding>
+                        <Insets top="10"/>
+                    </padding>
+                    <children>
+                        <Button fx:id="btnAjouter" text="Ajouter" onAction="#handleAjouter"/>
+                        <Button fx:id="btnModifier" text="Modifier" onAction="#handleModifier"/>
+                        <Button fx:id="btnSupprimer" text="Supprimer" onAction="#handleSupprimer"/>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </left>
+    
+    <center>
+        <TableView fx:id="tableTaches" prefWidth="550">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+                <TableColumn fx:id="colTitre" text="Titre" prefWidth="120"/>
+                <TableColumn fx:id="colDescription" text="Description" prefWidth="180"/>
+                <TableColumn fx:id="colStatut" text="Statut" prefWidth="90"/>
+                <TableColumn fx:id="colEcheance" text="Échéance" prefWidth="100"/>
+            </columns>
+        </TableView>
+    </center>
+</BorderPane>
